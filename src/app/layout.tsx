@@ -1,33 +1,33 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
+
+import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
+import { defaultMetadata } from "@/lib/metadata";
+
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
 
 const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
+    subsets: ["latin"],
+    variable: "--font-inter",
+    display: "swap",
 });
 
 const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
+    subsets: ["latin"],
+    variable: "--font-playfair",
+    display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Visual Performance Marketing | Creative + Ads",
-  description: "We bridge the gap between artistic storytelling and performance marketing. Creative production + ad management under one roof.",
-};
+export const metadata: Metadata = defaultMetadata;
 
 export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en">
-      <body className={`${inter.variable} ${playfair.variable} antialiased`}>
-        <SmoothScroll>{children}</SmoothScroll>
-      </body>
-    </html>
-  );
+    children,
+}: Readonly<{ children: React.ReactNode }>) {
+    return (
+        <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+            <body className="antialiased">
+                <SmoothScrollProvider>{children}</SmoothScrollProvider>
+            </body>
+        </html>
+    );
 }
