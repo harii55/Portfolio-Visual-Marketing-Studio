@@ -1,17 +1,18 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ScrollIndicator } from "@/components/shared/scroll-indicator";
+import { BookCallButton } from "@/components/ui/book-call-button";
 import { defaultViewport, fadeUp, staggerContainer } from "@/lib/animations";
 
 const HERO_BACKGROUND_URL =
     "https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2000&auto=format&fit=crop";
 
 /**
- * Top-of-page editorial hero. Pure presentation: copy lives inline because
- * it's hero-specific (we wouldn't reuse "YOUR STORY Captured" anywhere else),
- * but every animation/style decision is delegated.
+ * Top-of-page editorial hero. The primary CTA is the Calendly modal —
+ * `BookCallButton` wires this up globally without any prop-drilling.
  */
 export function Hero() {
     return (
@@ -29,7 +30,7 @@ export function Hero() {
                     sizes="100vw"
                     className="object-cover opacity-60"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-background" />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-background" />
             </div>
 
             <motion.div
@@ -43,47 +44,56 @@ export function Hero() {
                     variants={fadeUp}
                     className="text-xs md:text-sm tracking-[0.4em] uppercase mb-10 text-white/60 font-light"
                 >
-                    Art in Focus
+                    Visual Performance Marketing
                 </motion.p>
 
                 <motion.div
                     variants={fadeUp}
                     className="flex flex-col items-center leading-none mb-8"
                 >
-                    <h1 className="text-[14vw] md:text-[12vw] font-sans font-black tracking-tighter text-white flex items-center gap-4">
-                        Y
-                        <span className="relative inline-block">
-                            <span
-                                className="text-transparent"
-                                style={{ WebkitTextStroke: "2px white" }}
-                            >
-                                O
-                            </span>
+                    <h1 className="text-[12vw] md:text-[9vw] font-sans font-black tracking-tighter text-white">
+                        VISUALS THAT{" "}
+                        <span
+                            className="text-transparent"
+                            style={{ WebkitTextStroke: "2px white" }}
+                        >
+                            SELL.
                         </span>
-                        UR STORY
                     </h1>
                     <p
                         aria-hidden
-                        className="text-[10vw] md:text-[8vw] font-serif italic text-accent -mt-4 md:-mt-8"
+                        className="text-[8vw] md:text-[6vw] font-serif italic text-accent -mt-2 md:-mt-4"
                     >
-                        Captured
+                        Campaigns that scale.
                     </p>
                 </motion.div>
 
                 <motion.p
                     variants={fadeUp}
-                    className="mt-12 text-base md:text-lg text-white/70 max-w-2xl mx-auto font-light leading-relaxed tracking-wide"
+                    className="mt-10 text-base md:text-lg text-white/70 max-w-2xl mx-auto font-light leading-relaxed tracking-wide"
                 >
-                    Where{" "}
-                    <span className="text-white italic">creative storytelling</span>{" "}
-                    meets{" "}
-                    <span className="text-white font-medium">
-                        data-driven performance
-                    </span>
-                    .
-                    <br className="hidden md:block" />
-                    Your complete visual marketing partner.
+                    End-to-end{" "}
+                    <span className="text-white italic">creative production</span> and{" "}
+                    <span className="text-white font-medium">performance ad management</span>{" "}
+                    — under one roof.
                 </motion.p>
+
+                <motion.div
+                    variants={fadeUp}
+                    className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4"
+                >
+                    <BookCallButton
+                        label="Get Your Free Audit"
+                        variant="primary"
+                        className="text-sm px-8 py-4"
+                    />
+                    <Link
+                        href="/case-studies"
+                        className="text-white/60 hover:text-white text-sm uppercase tracking-widest transition-colors underline underline-offset-4"
+                    >
+                        See our results
+                    </Link>
+                </motion.div>
             </motion.div>
 
             <ScrollIndicator />

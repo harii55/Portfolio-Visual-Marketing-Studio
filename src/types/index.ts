@@ -1,8 +1,6 @@
 /**
  * Shared application types.
- *
- * Keep this file small and import-safe. Domain-specific types live next
- * to their data file (e.g. `data/campaigns.ts`) and re-export from here.
+ * Domain-specific types live here and are imported site-wide.
  */
 
 export type NavItem = {
@@ -15,20 +13,14 @@ export type SocialLink = {
     href: string;
 };
 
-export type ProblemSolutionItem = {
-    id: string;
-    problem: {
-        title: string;
-        description: string;
-    };
-    solution: {
-        title: string;
-        description: string;
-    };
+export type Metric = {
+    value: string;
+    label: string;
 };
 
-export type Campaign = {
+export type CaseStudy = {
     id: string;
+    slug: string;
     name: string;
     brand: string;
     challenge: string;
@@ -36,7 +28,24 @@ export type Campaign = {
     output: string;
     platform: string;
     result: string;
-    images: string[];
+    metrics: [Metric, Metric];
+    /** null until the user drops in a real image */
+    coverImage: string | null;
+    images: (string | null)[];
+};
+
+export type Service = {
+    slug: string;
+    title: string;
+    tagline: string;
+    description: string;
+    /** null until the user drops in a real image */
+    coverImage: string | null;
+};
+
+export type FAQ = {
+    question: string;
+    answer: string;
 };
 
 export type Testimonial = {
