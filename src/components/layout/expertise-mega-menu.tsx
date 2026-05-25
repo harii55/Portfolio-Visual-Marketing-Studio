@@ -22,7 +22,7 @@ export function ExpertiseMegaMenu({ isOpen }: ExpertiseMegaMenuProps) {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.2, ease: "easeOut" }}
-                    className="marketing-card marketing-card--raised absolute top-full left-1/2 z-50 mt-2 max-h-[70vh] w-[min(520px,90vw)] -translate-x-1/2 overflow-y-auto rounded-2xl bg-surface-raised p-6 shadow-2xl shadow-black/60"
+                    className="menu-card absolute top-full left-1/2 z-50 mt-2 max-h-[70vh] w-[min(520px,90vw)] -translate-x-1/2 overflow-y-auto p-6"
                 >
                     <ul className="space-y-2">
                         {expertiseNav.map((item) => (

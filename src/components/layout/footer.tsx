@@ -58,9 +58,6 @@ export function Footer() {
                     <p className="micro-label m-0">
                         © {year} {siteConfig.name} · All rights reserved
                     </p>
-                    <p className="micro-label m-0">
-                        {homeCopy.footer.madeWith}
-                    </p>
                 </div>
             </div>
         </footer>

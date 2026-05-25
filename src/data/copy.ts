@@ -26,7 +26,6 @@ export const homeCopy = {
     footer: {
         blurb:
             "Creative + Ads. Under one roof. Booking next week — we typically reply within 2 hours.",
-        madeWith: "Made with midnight + signal",
     },
     footerCta: {
         eyebrow: "Ready when your next test is.",
