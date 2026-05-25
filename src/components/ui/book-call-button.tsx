@@ -10,7 +10,7 @@ type BookCallButtonProps = {
 };
 
 /**
- * Primary site-wide CTA. Opens Cal.com booking modal via CalProvider.
+ * Primary site-wide CTA. Opens Cal.com in a new tab via CalProvider.
  */
 export function BookCallButton({
     label = "Book a Call",

@@ -18,10 +18,7 @@ export function CalProvider({ children }: { children: ReactNode }) {
     const openBooking = useCallback(() => {
         if (typeof window === "undefined") return;
 
-        const opened = window.open(siteConfig.bookingUrl, "_blank", "noopener,noreferrer");
-        if (!opened) {
-            window.location.href = siteConfig.bookingUrl;
-        }
+        window.open(siteConfig.bookingUrl, "_blank", "noopener,noreferrer");
     }, []);
 
     return (
