@@ -13,9 +13,9 @@ import { cn } from "@/lib/utils";
 
 /**
  * Sticky top navbar — mirrors the frosted.co layout:
- *   [Logo]       [About | Case Studies | Expertise ▾]       [Book a Call]
+ *   [Logo]       [About | Work | Services ▾]       [Order Now]
  *
- * Expertise triggers a mega-menu dropdown. The "Book a Call" button on
+ * Services triggers a mega-menu dropdown. The "Order Now" button on
  * the right is always visible — it's the primary conversion action.
  */
 export function Navbar() {
@@ -47,16 +47,16 @@ export function Navbar() {
                 <ul className="hidden md:flex items-center gap-2">
                     {mainNav.map((item) => (
                         <li key={item.href}>
-                            <a
+                            <Link
                                 href={item.href}
                                 className="rounded-lg px-4 py-2 text-sm font-light uppercase tracking-widest text-muted transition-colors hover:bg-surface-glass hover:text-foreground"
                             >
                                 {item.label}
-                            </a>
+                            </Link>
                         </li>
                     ))}
 
-                    {/* Expertise with mega-menu */}
+                    {/* Services with mega-menu */}
                     <li className="relative">
                         <button
                             onMouseEnter={() => setExpertiseOpen(true)}
@@ -66,7 +66,7 @@ export function Navbar() {
                             aria-haspopup="true"
                             className="flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-light uppercase tracking-widest text-muted transition-colors hover:bg-surface-glass hover:text-foreground"
                         >
-                            Expertise
+                            Services
                             <ChevronDown
                                 className={cn(
                                     "w-3.5 h-3.5 transition-transform duration-200",

@@ -14,8 +14,8 @@ export const siteConfig = {
     url: "https://itereel.com",
     contactEmail: "hello@itereel.com",
 
-    bookingCalLink: "hariny-patel/30min",
-    bookingUrl: "https://cal.com/hariny-patel/30min",
+    bookingCalLink: "biraj-patel/30min",
+    bookingUrl: "https://cal.com/biraj-patel/30min",
 
     social: [
         { label: "Instagram", href: "https://instagram.com/" },

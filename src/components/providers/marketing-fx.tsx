@@ -199,10 +199,14 @@ export function MarketingFX() {
     const [showIntro, setShowIntro] = useState(shouldPlayIntro);
 
     useEffect(() => {
-        if (initialPathname !== "/" || window.location.hash) return;
+        if (initialPathname !== "/") return;
 
         if ("scrollRestoration" in window.history) {
             window.history.scrollRestoration = "manual";
+        }
+
+        if (window.location.hash) {
+            window.history.replaceState(null, "", "/");
         }
 
         window.scrollTo(0, 0);

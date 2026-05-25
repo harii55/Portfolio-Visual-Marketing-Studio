@@ -9,7 +9,7 @@ type ExpertiseMegaMenuProps = {
 };
 
 /**
- * Dropdown mega-menu for the "Expertise" nav item.
+ * Dropdown mega-menu for the "Services" nav item.
  * Each row shows the service title + tagline and links to its slug page.
  * Animated in/out with Framer Motion — the parent Navbar toggles `isOpen`.
  */
@@ -29,7 +29,7 @@ export function ExpertiseMegaMenu({ isOpen }: ExpertiseMegaMenuProps) {
                             <li key={item.slug}>
                                 <a
                                     href={item.href}
-                                    className="group flex items-start justify-between gap-4 rounded-xl p-4 transition-colors duration-150 hover:bg-surface-glass"
+                                    className="group flex items-start justify-between gap-4 rounded-xl border border-transparent p-4 transition-colors duration-150 hover:border-border-subtle hover:bg-surface/70"
                                 >
                                     <div>
                                         <p className="mb-1 text-sm font-medium text-foreground transition-colors group-hover:text-accent">
