@@ -22,24 +22,24 @@ export function ExpertiseMegaMenu({ isOpen }: ExpertiseMegaMenuProps) {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.2, ease: "easeOut" }}
-                    className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[480px] bg-black/95 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-2xl z-50"
+                    className="menu-card absolute top-full left-1/2 z-50 mt-2 max-h-[70vh] w-[min(520px,90vw)] -translate-x-1/2 overflow-y-auto p-6"
                 >
                     <ul className="space-y-2">
                         {expertiseNav.map((item) => (
                             <li key={item.slug}>
                                 <a
                                     href={item.href}
-                                    className="group flex items-start justify-between gap-4 p-4 rounded-xl hover:bg-white/5 transition-colors duration-150"
+                                    className="group flex items-start justify-between gap-4 rounded-xl p-4 transition-colors duration-150 hover:bg-surface-glass"
                                 >
                                     <div>
-                                        <p className="text-white font-medium text-sm mb-1 group-hover:text-accent transition-colors">
+                                        <p className="mb-1 text-sm font-medium text-foreground transition-colors group-hover:text-accent">
                                             {item.label}
                                         </p>
                                         <p className="text-muted text-xs font-light leading-relaxed">
                                             {item.tagline}
                                         </p>
                                     </div>
-                                    <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 mt-0.5" />
+                                    <ArrowUpRight className="mt-0.5 h-4 w-4 flex-shrink-0 text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
                                 </a>
                             </li>
                         ))}

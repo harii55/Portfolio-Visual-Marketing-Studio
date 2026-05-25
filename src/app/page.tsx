@@ -1,34 +1,31 @@
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Hero } from "@/components/sections/hero";
+import { CreativeCatalogShowcase } from "@/components/sections/creative-catalog-showcase";
+import { MajorServices } from "@/components/sections/major-services";
 import { Mission } from "@/components/sections/mission";
-import { CaseStudiesPreview } from "@/components/sections/case-studies-preview";
-import { Expertise } from "@/components/sections/expertise";
+import { WorkPreview } from "@/components/sections/work-preview";
+import { ViralSocialProof } from "@/components/sections/viral-social-proof";
 import { Testimonials } from "@/components/sections/testimonials";
-import { TrustedBy } from "@/components/sections/trusted-by";
 import { FAQ } from "@/components/sections/faq";
-import { BigCTA } from "@/components/sections/big-cta";
 
 /**
- * Landing page composition (Frosted-mirrored flow):
- *   Hero → Mission → Case Studies Preview → Expertise →
- *   Testimonials → Trusted By → FAQ → Big CTA → Footer
- *
- * Adding/removing/reordering sections happens here only. Each section
- * is self-contained and pulls its own data.
+ * Landing page — PDF reference flow:
+ * Hero → Visual Catalog → Major Services → Mission → Work Preview →
+ * Viral Social Proof → Testimonials → FAQ → Footer
  */
 export default function HomePage() {
     return (
         <main className="min-h-screen bg-background text-foreground selection:bg-accent selection:text-black">
             <Navbar />
             <Hero />
+            <CreativeCatalogShowcase />
+            <MajorServices />
             <Mission />
-            <CaseStudiesPreview />
-            <Expertise />
+            <WorkPreview />
+            <ViralSocialProof />
             <Testimonials />
-            <TrustedBy />
             <FAQ />
-            <BigCTA />
             <Footer />
         </main>
     );

@@ -30,7 +30,7 @@ export function Navbar() {
             className={cn(
                 "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
                 scrolled
-                    ? "bg-black/85 backdrop-blur-md py-4 border-b border-white/5"
+                    ? "bg-background/85 backdrop-blur-md py-4 border-b border-border-subtle"
                     : "bg-transparent py-6",
             )}
         >
@@ -38,7 +38,7 @@ export function Navbar() {
                 {/* Logo */}
                 <Link
                     href="/"
-                    className="text-white font-bold text-lg tracking-wider hover:text-accent transition-colors flex-shrink-0"
+                    className="flex-shrink-0 text-lg font-bold tracking-wider text-foreground transition-colors hover:text-accent"
                 >
                     {siteConfig.shortName.toUpperCase()}
                 </Link>
@@ -49,7 +49,7 @@ export function Navbar() {
                         <li key={item.href}>
                             <a
                                 href={item.href}
-                                className="text-white/70 hover:text-white text-sm uppercase tracking-widest transition-colors font-light px-4 py-2 rounded-lg hover:bg-white/5"
+                                className="rounded-lg px-4 py-2 text-sm font-light uppercase tracking-widest text-muted transition-colors hover:bg-surface-glass hover:text-foreground"
                             >
                                 {item.label}
                             </a>
@@ -64,7 +64,7 @@ export function Navbar() {
                             onClick={() => setExpertiseOpen((v) => !v)}
                             aria-expanded={expertiseOpen}
                             aria-haspopup="true"
-                            className="flex items-center gap-1.5 text-white/70 hover:text-white text-sm uppercase tracking-widest transition-colors font-light px-4 py-2 rounded-lg hover:bg-white/5"
+                            className="flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-light uppercase tracking-widest text-muted transition-colors hover:bg-surface-glass hover:text-foreground"
                         >
                             Expertise
                             <ChevronDown
@@ -87,13 +87,12 @@ export function Navbar() {
                 <div className="flex-shrink-0">
                     <BookCallButton
                         variant="primary"
-                        label="Book a Call"
+                        label="Order Now"
                         className="hidden md:inline-flex"
                     />
-                    {/* Mobile: compact version */}
                     <BookCallButton
                         variant="secondary"
-                        label="Book a Call"
+                        label="Order Now"
                         className="md:hidden text-xs px-4 py-2"
                     />
                 </div>

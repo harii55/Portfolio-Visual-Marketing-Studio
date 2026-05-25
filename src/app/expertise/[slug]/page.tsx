@@ -1,12 +1,20 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import Image from "next/image";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { Section } from "@/components/shared/section";
 import { BookCallButton } from "@/components/ui/book-call-button";
+import { Chip } from "@/components/ui/chip";
 import { ImagePlaceholder } from "@/components/ui/image-placeholder";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { WorkCard } from "@/components/ui/work-card";
 import { services } from "@/data/services";
+import { serviceSamples } from "@/data/service-samples";
+import { serviceCategoryLabels, workProjects } from "@/data/work";
+import type { Service } from "@/types";
 
 type Params = { slug: string };
 
@@ -28,10 +36,6 @@ export async function generateMetadata({
     };
 }
 
-/**
- * Individual expertise/service page stub.
- * Full content is added when ready — all slugs resolve now so no 404s.
- */
 export default async function ExpertisePage({
     params,
 }: {
@@ -41,91 +45,177 @@ export default async function ExpertisePage({
     const service = services.find((s) => s.slug === slug);
     if (!service) notFound();
 
+    const sample = serviceSamples.find((s) => s.serviceSlug === slug);
+    const filterParam = service.category;
+    const relatedWork = workProjects
+        .filter((project) => project.services.includes(service.category))
+        .slice(0, 3);
+    const deliverables = getServiceDeliverables(service);
+
     return (
         <main className="min-h-screen bg-background text-foreground">
             <Navbar />
 
-            {/* Back */}
-            <div className="pt-36 pb-0 px-4 md:px-12 lg:px-20">
-                <div className="max-w-[1800px] mx-auto">
+            <Section spacing="pageHero" className="pb-16">
                     <Link
                         href="/#expertise"
-                        className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-white transition-colors"
+                        className="text-link"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         All services
                     </Link>
-                </div>
-            </div>
 
-            {/* Header */}
-            <section className="py-16 px-4 md:px-12 lg:px-20">
-                <div className="max-w-[1800px] mx-auto">
-                    <span className="text-accent text-xs tracking-[0.3em] uppercase mb-4 block">
-                        Expertise
-                    </span>
-                    <h1 className="text-5xl md:text-7xl font-serif text-white leading-tight mb-6">
-                        {service.title}
-                    </h1>
-                    <p className="text-xl md:text-2xl text-muted font-light italic mb-16 max-w-3xl">
-                        {service.tagline}
-                    </p>
-
-                    {/* Cover image placeholder */}
-                    <ImagePlaceholder
-                        label={`Cover — ${service.title}`}
-                        aspectClass="aspect-[21/9]"
-                        className="w-full mb-16"
-                    />
-
-                    {/* Description */}
-                    <p className="text-lg text-muted font-light leading-relaxed max-w-3xl mb-16">
-                        {service.description}
-                    </p>
-
-                    {/* Content placeholder blocks */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-20">
-                        {[1, 2, 3, 4].map((i) => (
+                    <div className="marketing-card mt-10 overflow-hidden rounded-[32px] bg-background">
+                        {sample?.previewImage ? (
+                            <div className="relative min-h-[520px] overflow-hidden md:h-[68vh]">
+                                <Image
+                                    src={sample.previewImage}
+                                    alt={`${service.title} sample`}
+                                    fill
+                                    priority
+                                    sizes="100vw"
+                                    className="object-cover"
+                                />
+                            </div>
+                        ) : (
                             <ImagePlaceholder
-                                key={i}
-                                label={`Service visual ${i}`}
-                                aspectClass="aspect-video"
+                                label={`Cover — ${service.title}`}
+                                aspectClass="min-h-[520px] md:h-[68vh]"
+                                className="w-full rounded-none"
                             />
-                        ))}
+                        )}
+
+                        <div className="border-t border-border-subtle bg-background p-5 md:p-8">
+                            {(service.badges ?? []).length > 0 && (
+                                <div className="mb-8 flex flex-wrap gap-2">
+                                    {(service.badges ?? []).map((badge) => (
+                                        <Chip key={badge} active>
+                                            {badge}
+                                        </Chip>
+                                    ))}
+                                </div>
+                            )}
+                            <span className="micro-label mb-4 block text-accent">
+                                Expertise
+                            </span>
+                            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+                                <div>
+                                    <h1 className="text-display max-w-5xl text-foreground [--display-size:clamp(3rem,7vw,6rem)]">
+                                        {service.title}
+                                    </h1>
+                                    <p className="mt-5 max-w-2xl font-serif text-lg italic leading-relaxed text-muted md:text-2xl">
+                                        {service.tagline}
+                                    </p>
+                                </div>
+                                <Link
+                                    href={`/work?service=${filterParam}`}
+                                    className="chip chip--active w-fit px-6 py-3 transition-transform hover:-translate-y-0.5"
+                                >
+                                    See work
+                                    <ArrowUpRight className="h-4 w-4" />
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+            </Section>
+
+            <Section spacing="compact" className="pt-0">
+                    <div className="grid grid-cols-1 gap-10 border-y border-border-subtle py-12 lg:grid-cols-[0.85fr_1.15fr]">
+                        <p className="max-w-2xl text-lg font-light leading-relaxed text-muted">
+                            {service.description}
+                        </p>
+
+                        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                            {deliverables.map((item) => (
+                                <div
+                                    key={item.title}
+                                    className="marketing-card rounded-3xl p-6"
+                                >
+                                    <span className="micro-label mb-4 block text-accent">
+                                        {item.kicker}
+                                    </span>
+                                    <h2 className="font-serif text-2xl text-foreground">
+                                        {item.title}
+                                    </h2>
+                                    <p className="mt-3 text-sm leading-relaxed text-muted">
+                                        {item.body}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
                     </div>
 
-                    {/* Coming soon */}
-                    <div className="bg-white/[0.03] border border-white/10 border-dashed rounded-2xl p-10 text-center">
-                        <p className="text-white/40 text-sm uppercase tracking-widest mb-2">
-                            Full page
-                        </p>
-                        <p className="text-white/20 text-base font-light">
-                            Detailed breakdown, process, and examples coming soon.
-                        </p>
-                    </div>
-                </div>
-            </section>
+                    {relatedWork.length > 0 && (
+                        <div className="pt-20">
+                            <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                                <div>
+                                    <SectionHeading eyebrow="Related work" size="md">
+                                        Built for {serviceCategoryLabels[service.category]}.
+                                    </SectionHeading>
+                                </div>
+                                <Link
+                                    href={`/work?service=${filterParam}`}
+                                    className="text-link"
+                                >
+                                    View all
+                                    <ArrowUpRight className="h-4 w-4" />
+                                </Link>
+                            </div>
 
-            {/* CTA */}
-            <section className="px-4 md:px-12 lg:px-20 py-24 border-t border-white/10">
-                <div className="max-w-[1800px] mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+                            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+                                {relatedWork.map((project) => (
+                                    <WorkCard
+                                        key={project.id}
+                                        project={project}
+                                        variant="case-study-preview"
+                                    />
+                                ))}
+                            </div>
+                        </div>
+                    )}
+            </Section>
+
+            <Section spacing="cta" className="border-t border-border-subtle">
+                <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
                     <div>
-                        <h2 className="text-3xl md:text-4xl font-serif text-white mb-2">
-                            Interested in {service.title}?
+                        <h2 className="mb-2 font-serif text-3xl text-foreground md:text-4xl">
+                            Ready to order {service.title}?
                         </h2>
                         <p className="text-muted text-base font-light">
-                            Book a free 30-minute call and let&apos;s talk through your goals.
+                            Get your high-converting ad creative — 12–24 hour delivery.
                         </p>
                     </div>
                     <BookCallButton
-                        label="Book a Discovery Call"
+                        label="Order Now"
                         variant="primary"
                         className="flex-shrink-0"
                     />
                 </div>
-            </section>
+            </Section>
 
             <Footer />
         </main>
     );
+}
+
+function getServiceDeliverables(service: Service) {
+    const badges = service.badges ?? [];
+
+    return [
+        {
+            kicker: badges[0] ?? "Strategy",
+            title: "Angles that make the offer clear",
+            body: "Hooks, message hierarchy, and creative directions shaped for cold traffic.",
+        },
+        {
+            kicker: badges[1] ?? "Production",
+            title: "Assets ready for paid social",
+            body: "Image and video formats built for Meta, TikTok, reels, stories, and retargeting.",
+        },
+        {
+            kicker: badges[2] ?? "Testing",
+            title: "A launchable test set",
+            body: "Multiple variations so the next winning concept can be found faster.",
+        },
+    ];
 }

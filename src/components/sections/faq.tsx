@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Section } from "@/components/shared/section";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { FaqItem } from "@/components/ui/faq-item";
 import { faqs } from "@/data/faqs";
 import { defaultViewport, fadeUp, staggerContainer } from "@/lib/animations";
@@ -12,7 +13,7 @@ import { defaultViewport, fadeUp, staggerContainer } from "@/lib/animations";
  */
 export function FAQ() {
     return (
-        <Section>
+        <Section id="faq">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
                 {/* Sticky heading */}
                 <motion.div
@@ -22,16 +23,15 @@ export function FAQ() {
                     variants={fadeUp}
                     className="lg:col-span-4 lg:sticky lg:top-32 self-start"
                 >
-                    <span className="text-accent text-xs tracking-[0.3em] uppercase mb-4 block">
-                        FAQ
-                    </span>
-                    <h2 className="text-4xl md:text-5xl font-serif text-white leading-tight mb-6">
+                    <SectionHeading
+                        eyebrow="FAQ"
+                        size="md"
+                        body="Anything else on your mind? Book a call — we'll cover it in 15 minutes."
+                        bodyClassName="max-w-sm"
+                    >
                         Got questions?<br />
-                        <span className="italic text-white/50">We&apos;ve got answers.</span>
-                    </h2>
-                    <p className="text-muted text-base font-light leading-relaxed">
-                        Anything else on your mind? Book a call — we&apos;ll cover it in 15 minutes.
-                    </p>
+                        <span className="italic text-muted">We&apos;ve got answers.</span>
+                    </SectionHeading>
                 </motion.div>
 
                 {/* Accordion */}

@@ -22,8 +22,8 @@ export function ImagePlaceholder({
         <div
             className={cn(
                 "w-full flex flex-col items-center justify-center gap-3",
-                "border-2 border-dashed border-white/15 rounded-sm bg-white/[0.02]",
-                "text-white/25",
+                "rounded-sm border-2 border-dashed border-border-muted bg-surface-glass",
+                "text-muted/50",
                 aspectClass,
                 className,
             )}

@@ -19,17 +19,17 @@ export function FaqItem({ question, answer, index }: FaqItemProps) {
     const id = `faq-answer-${index}`;
 
     return (
-        <div className="border-b border-white/10">
+        <div className="border-b border-border-subtle">
             <button
                 onClick={() => setOpen((v) => !v)}
                 aria-expanded={open}
                 aria-controls={id}
                 className="w-full flex items-start justify-between gap-6 py-6 text-left group"
             >
-                <span className="text-white text-base md:text-lg font-light leading-snug group-hover:text-accent transition-colors duration-200">
+                <span className="text-base font-light leading-snug text-foreground transition-colors duration-200 group-hover:text-accent md:text-lg">
                     {question}
                 </span>
-                <span className="flex-shrink-0 mt-0.5 text-white/40 group-hover:text-accent transition-colors duration-200">
+                <span className="mt-0.5 flex-shrink-0 text-muted transition-colors duration-200 group-hover:text-accent">
                     {open ? <Minus className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
                 </span>
             </button>
@@ -46,7 +46,7 @@ export function FaqItem({ question, answer, index }: FaqItemProps) {
                         transition={{ duration: 0.3, ease: "easeInOut" }}
                         className="overflow-hidden"
                     >
-                        <p className="text-muted text-base font-light leading-relaxed pb-6 pr-10">
+                        <p className="pb-6 pr-10 text-base font-light leading-relaxed text-muted">
                             {answer}
                         </p>
                     </motion.div>

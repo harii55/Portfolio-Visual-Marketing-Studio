@@ -4,6 +4,21 @@ type SectionProps = React.HTMLAttributes<HTMLElement> & {
     id?: string;
     /** Disable default vertical padding for full-bleed sections (e.g. hero). */
     flush?: boolean;
+    spacing?: "default" | "compact" | "pageHero" | "cta";
+    width?: "default" | "narrow" | "full";
+};
+
+const spacingClasses = {
+    default: "py-28 px-4 md:py-32 md:px-12 lg:px-20",
+    compact: "py-20 px-4 md:py-24 md:px-12 lg:px-20",
+    pageHero: "pt-36 pb-12 px-4 md:pt-40 md:pb-16 md:px-12 lg:px-20",
+    cta: "py-20 px-4 md:py-24 md:px-12 lg:px-20",
+};
+
+const widthClasses = {
+    default: "max-w-[1800px]",
+    narrow: "max-w-5xl",
+    full: "max-w-none",
 };
 
 /**
@@ -14,6 +29,8 @@ type SectionProps = React.HTMLAttributes<HTMLElement> & {
 export function Section({
     id,
     flush = false,
+    spacing = "default",
+    width = "default",
     className,
     children,
     ...rest
@@ -23,13 +40,13 @@ export function Section({
             id={id}
             className={cn(
                 "relative w-full bg-background",
-                !flush && "py-32 px-4 md:px-12 lg:px-20",
+                !flush && spacingClasses[spacing],
                 className,
             )}
             {...rest}
         >
             {flush ? children : (
-                <div className="max-w-[1800px] mx-auto w-full">{children}</div>
+                <div className={cn(widthClasses[width], "mx-auto w-full")}>{children}</div>
             )}
         </section>
     );
