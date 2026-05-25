@@ -132,7 +132,7 @@ h3.text-display,
   line-height: var(--caption-line);
   text-transform: uppercase;
   letter-spacing: var(--caption-tracking);
-  color: var(--text-muted);
+  color: var(--accent);
 }
 
 .micro-label {
@@ -215,11 +215,11 @@ h3.text-display,
   border: 1px solid var(--border-muted);
   border-radius: var(--radius-2xl);
   background:
-    linear-gradient(180deg, rgba(242, 242, 244, 0.035), transparent 42%),
-    var(--background);
+    linear-gradient(180deg, rgba(242, 242, 244, 0.035), transparent 38%),
+    var(--surface-muted);
   box-shadow:
-    0 28px 90px rgba(0, 0, 0, 0.72),
-    0 0 0 1px rgba(242, 242, 244, 0.035) inset;
+    0 30px 100px rgba(0, 0, 0, 0.82),
+    0 0 0 1px rgba(242, 242, 244, 0.045) inset;
 }
 
 ::selection {

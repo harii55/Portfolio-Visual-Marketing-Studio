@@ -11,7 +11,7 @@ import { FAQ } from "@/components/sections/faq";
 
 /**
  * Landing page — PDF reference flow:
- * Hero → Visual Catalog → Major Services → Mission → Work Preview →
+ * Hero → Visual Catalog → Mission → Work Preview → Major Services →
  * Viral Social Proof → Testimonials → FAQ → Footer
  */
 export default function HomePage() {
@@ -20,9 +20,9 @@ export default function HomePage() {
             <Navbar />
             <Hero />
             <CreativeCatalogShowcase />
-            <MajorServices />
             <Mission />
             <WorkPreview />
+            <MajorServices />
             <ViralSocialProof />
             <Testimonials />
             <FAQ />

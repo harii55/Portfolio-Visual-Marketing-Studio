@@ -2,14 +2,14 @@
  * Navigation configuration.
  *
  * mainNav drives the top-level navbar links.
- * expertiseNav drives the mega-menu dropdown under "Expertise".
+ * expertiseNav drives the mega-menu dropdown under "Services".
  */
 
 import type { NavItem } from "@/types";
 import { services } from "@/data/services";
 
 export const mainNav: NavItem[] = [
-    { label: "About", href: "/#about" },
+    { label: "About", href: "/" },
     { label: "Work", href: "/work" },
 ];
 

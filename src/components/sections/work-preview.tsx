@@ -37,7 +37,7 @@ export function WorkPreview() {
                 <motion.div variants={fadeUp}>
                     <Link
                         href="/work"
-                        className="text-link group"
+                        className="text-link group text-accent hover:text-foreground"
                     >
                         View all work
                         <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

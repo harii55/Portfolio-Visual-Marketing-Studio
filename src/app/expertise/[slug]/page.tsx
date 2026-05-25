@@ -96,7 +96,7 @@ export default async function ExpertisePage({
                                 </div>
                             )}
                             <span className="micro-label mb-4 block text-accent">
-                                Expertise
+                                Services
                             </span>
                             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                                 <div>

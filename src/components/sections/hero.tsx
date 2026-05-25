@@ -42,7 +42,7 @@ export function Hero() {
                 <Reveal
                     as="p"
                     delay={4}
-                    className="text-body text-muted max-w-[580px] mx-auto mb-9 text-[17px]"
+                    className="text-body text-muted max-w-[580px] mx-auto mt-3 mb-9 text-[17px]"
                 >
                     {copy.subcopy}
                 </Reveal>
