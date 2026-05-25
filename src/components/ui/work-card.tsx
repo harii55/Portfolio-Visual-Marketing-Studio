@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { Chip } from "@/components/ui/chip";
 import { ImagePlaceholder } from "@/components/ui/image-placeholder";
 import { serviceCategoryLabels } from "@/data/work";
 import type { WorkProject } from "@/types";
@@ -21,7 +22,7 @@ export function WorkCard({ project, variant = "default" }: WorkCardProps) {
             <motion.article
                 whileHover={{ y: -6 }}
                 transition={{ duration: 0.35, ease: "easeOut" }}
-                className="group h-full overflow-hidden rounded-[28px] border border-border-subtle bg-background shadow-[0_18px_70px_rgba(0,0,0,0.24)] transition-all duration-300 hover:border-accent/40 hover:shadow-[0_22px_90px_rgba(255,77,61,0.12)]"
+                className="marketing-card group h-full overflow-hidden rounded-[28px] bg-background transition-all duration-300 hover:border-border-hover hover:shadow-[var(--shadow-elevated-hover)]"
             >
                 <Link href={`/work/${slug}`} className="flex h-full flex-col">
                     <div className="relative aspect-[16/11] overflow-hidden">
@@ -42,33 +43,30 @@ export function WorkCard({ project, variant = "default" }: WorkCardProps) {
                         )}
                     </div>
 
-                    <div className="flex flex-1 flex-col border-t border-accent/20 bg-background p-5 transition-colors duration-300 group-hover:border-accent/45 md:p-6">
+                    <div className="flex flex-1 flex-col border-t border-border-subtle bg-background p-5 transition-colors duration-300 group-hover:border-border-hover md:p-6">
                         <div className="flex flex-wrap items-start justify-between gap-4">
                             <div className="min-w-0">
-                                <p className="mb-2 text-[10px] uppercase tracking-[0.22em] text-accent">
+                                <p className="micro-label mb-2 text-accent">
                                     {client}
                                 </p>
                                 <h3 className="font-serif text-xl leading-tight text-foreground transition-colors group-hover:text-accent md:text-2xl">
                                     {title}
                                 </h3>
                             </div>
-                            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-foreground/15 bg-foreground px-4 py-2 text-[10px] uppercase tracking-[0.16em] text-background transition-transform duration-300 group-hover:-translate-y-0.5">
+                            <span className="chip chip--active shrink-0 px-4 py-2 transition-transform duration-300 group-hover:-translate-y-0.5">
                                 See case
                                 <ArrowUpRight className="h-3.5 w-3.5" />
                             </span>
                         </div>
                         <div className="mt-auto flex flex-wrap gap-2 pt-5">
                             {services.slice(0, 2).map((s) => (
-                                <span
-                                    key={s}
-                                    className="rounded-full border border-foreground/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-muted"
-                                >
+                                <Chip key={s} subtle>
                                     {serviceCategoryLabels[s]}
-                                </span>
+                                </Chip>
                             ))}
-                            <span className="rounded-full border border-foreground/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-muted">
+                            <Chip subtle>
                                 {industry}
-                            </span>
+                            </Chip>
                         </div>
                     </div>
                 </Link>
@@ -106,22 +104,22 @@ export function WorkCard({ project, variant = "default" }: WorkCardProps) {
                         {services.map((s) => (
                             <span
                                 key={s}
-                                className="text-[10px] uppercase tracking-widest text-white/40 border border-white/10 px-2 py-1 rounded-full"
+                                className="chip chip--subtle"
                             >
                                 {serviceCategoryLabels[s]}
                             </span>
                         ))}
                     </div>
-                    <h3 className="text-2xl font-serif text-white group-hover:text-accent transition-colors">
+                    <h3 className="text-2xl font-serif text-foreground group-hover:text-accent transition-colors">
                         {title}
                     </h3>
                     <p className="text-muted text-sm mt-1">{client}</p>
                     {excerpt && (
-                        <p className="text-white/40 text-sm font-light mt-2 line-clamp-2">
+                        <p className="text-muted text-sm font-light mt-2 line-clamp-2">
                             {excerpt}
                         </p>
                     )}
-                    <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-white/50 group-hover:text-white mt-4 transition-colors">
+                    <span className="text-link mt-4 group-hover:text-foreground">
                         View case
                         <ArrowUpRight className="w-3.5 h-3.5" />
                     </span>
@@ -134,7 +132,7 @@ export function WorkCard({ project, variant = "default" }: WorkCardProps) {
         <motion.article
             whileHover={{ y: -4 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="group flex flex-col bg-white/[0.03] border border-white/10 rounded-2xl overflow-hidden hover:border-white/20 transition-colors duration-300"
+            className="marketing-card group flex flex-col overflow-hidden transition-colors duration-300 hover:border-border-hover"
         >
             <div className="relative overflow-hidden">
                 {coverImage ? (
@@ -160,22 +158,22 @@ export function WorkCard({ project, variant = "default" }: WorkCardProps) {
                     {services.map((s) => (
                         <span
                             key={s}
-                            className="text-[10px] uppercase tracking-widest text-accent/80"
+                            className="micro-label text-accent"
                         >
                             {serviceCategoryLabels[s]}
                         </span>
                     ))}
                 </div>
                 <div>
-                    <p className="text-accent text-xs uppercase tracking-widest mb-1">
+                    <p className="micro-label mb-1 text-accent">
                         {client}
                     </p>
-                    <h3 className="text-white text-xl font-serif">{title}</h3>
+                    <h3 className="text-xl font-serif text-foreground">{title}</h3>
                 </div>
 
                 <Link
                     href={`/work/${slug}`}
-                    className="group/link mt-auto inline-flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors duration-200 pt-4 border-t border-white/10"
+                    className="group/link text-link mt-auto border-t border-border-subtle pt-4"
                 >
                     <span>Discover the project</span>
                     <ArrowUpRight className="w-4 h-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />

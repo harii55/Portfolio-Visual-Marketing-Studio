@@ -4,7 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/shared/section";
+import { Chip } from "@/components/ui/chip";
 import { Reveal } from "@/components/ui/reveal";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { aiUgcCatalog, staticCatalog, videoCatalog } from "@/data/creative-catalog";
 import { serviceSamples } from "@/data/service-samples";
 import { services } from "@/data/services";
@@ -16,7 +18,7 @@ import type { Service } from "@/types";
  */
 export function MajorServices() {
     return (
-        <Section id="expertise" className="py-24 md:py-32 overflow-hidden">
+        <Section id="expertise" spacing="compact" className="overflow-hidden">
             <div className="relative">
                 <div
                     aria-hidden
@@ -27,17 +29,14 @@ export function MajorServices() {
                 </div>
 
                 <div className="relative z-10">
-                    <Reveal className="mb-12 max-w-3xl">
-                        <span className="eyebrow text-accent mb-4 block">
-                            Custom curated ads for you
-                        </span>
-                        <h2 className="text-display text-4xl md:text-6xl text-foreground mb-5">
+                    <Reveal className="mb-12">
+                        <SectionHeading
+                            eyebrow="Custom curated ads for you"
+                            size="lg"
+                            body="Five focused ways to plan, produce, and ship creative built for paid social."
+                        >
                             Our services.
-                        </h2>
-                        <p className="text-body text-muted max-w-2xl">
-                            Five focused ways to plan, produce, and ship creative built for
-                            paid social.
-                        </p>
+                        </SectionHeading>
                     </Reveal>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
@@ -84,10 +83,10 @@ function ServiceVisualGridCard({
 
                 <div className="flex flex-1 flex-col p-6">
                     <div className="mb-4 flex items-center justify-between gap-4">
-                        <span className="font-mono text-sm text-accent">
+                        <span className="micro-label text-accent">
                             {String(index + 1).padStart(2, "0")}
                         </span>
-                        <span className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-muted transition-colors group-hover:text-accent">
+                        <span className="text-link group-hover:text-accent">
                             View service
                             <ArrowUpRight className="h-3.5 w-3.5" />
                         </span>
@@ -103,12 +102,9 @@ function ServiceVisualGridCard({
                     {(service.badges ?? []).length > 0 && (
                         <div className="mt-auto flex flex-wrap gap-2 pt-6">
                             {(service.badges ?? []).map((badge) => (
-                                <span
-                                    key={badge}
-                                    className="rounded-full border border-foreground/[0.12] bg-background/35 px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-muted"
-                                >
+                                <Chip key={badge} subtle className="bg-background/35">
                                     {badge}
-                                </span>
+                                </Chip>
                             ))}
                         </div>
                     )}

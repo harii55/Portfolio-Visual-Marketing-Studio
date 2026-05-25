@@ -1,5 +1,6 @@
 import { Section } from "@/components/shared/section";
 import { Reveal } from "@/components/ui/reveal";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { homeCopy } from "@/data/copy";
 
 const TICKER_ITEMS = [
@@ -18,10 +19,10 @@ export function Mission() {
     const doubled = [...TICKER_ITEMS, ...TICKER_ITEMS];
 
     return (
-        <Section id="about" className="py-24 md:py-32 overflow-hidden">
-            <div className="relative mb-20 overflow-hidden marquee-mask">
+        <Section id="about" spacing="compact" className="overflow-hidden">
+            <div className="relative mb-16 overflow-hidden marquee-mask md:mb-20">
                 <div
-                    className="marquee-track marquee-left gap-8 text-xs md:text-sm uppercase tracking-[0.3em] text-muted font-light"
+                    className="marquee-track marquee-left micro-label gap-8"
                     style={{ animationDuration: "20s" }}
                 >
                     {doubled.map((item, i) => (
@@ -36,19 +37,17 @@ export function Mission() {
                 </div>
             </div>
 
-            <div className="max-w-5xl">
-                <Reveal as="span" className="eyebrow text-accent mb-8 block">
-                    {copy.eyebrow}
-                </Reveal>
-
-                <Reveal as="h2" delay={1} className="text-display mb-10" style={{ fontSize: "clamp(1.75rem, 4vw, 3.5rem)" }}>
+            <Reveal className="max-w-5xl">
+                <SectionHeading
+                    eyebrow={copy.eyebrow}
+                    size="md"
+                    body={copy.body}
+                    headingClassName="[--display-size:clamp(1.75rem,4vw,3.5rem)]"
+                    bodyClassName="max-w-3xl"
+                >
                     {copy.headline}
-                </Reveal>
-
-                <Reveal as="p" delay={2} className="text-body text-muted max-w-3xl">
-                    {copy.body}
-                </Reveal>
-            </div>
+                </SectionHeading>
+            </Reveal>
         </Section>
     );
 }

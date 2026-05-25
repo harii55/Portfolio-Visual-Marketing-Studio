@@ -31,9 +31,9 @@ export function CreativeCatalogShowcase() {
                         type="button"
                         onClick={() => setActiveMode(mode.id)}
                         className={cn(
-                            "rounded-full border px-5 py-2 text-[11px] uppercase tracking-[0.22em] transition-colors",
+                            "chip px-5 py-2",
                             activeMode === mode.id
-                                ? "border-accent bg-accent text-background"
+                                ? "chip--active"
                                 : "border-border-subtle text-muted hover:border-border-hover hover:text-foreground",
                         )}
                     >

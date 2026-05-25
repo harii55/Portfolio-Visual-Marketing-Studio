@@ -5,8 +5,11 @@ import Image from "next/image";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { Section } from "@/components/shared/section";
 import { BookCallButton } from "@/components/ui/book-call-button";
+import { Chip } from "@/components/ui/chip";
 import { ImagePlaceholder } from "@/components/ui/image-placeholder";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { WorkCard } from "@/components/ui/work-card";
 import { services } from "@/data/services";
 import { serviceSamples } from "@/data/service-samples";
@@ -53,17 +56,16 @@ export default async function ExpertisePage({
         <main className="min-h-screen bg-background text-foreground">
             <Navbar />
 
-            <section className="pt-36 pb-16 px-4 md:px-12 lg:px-20">
-                <div className="max-w-[1800px] mx-auto">
+            <Section spacing="pageHero" className="pb-16">
                     <Link
                         href="/#expertise"
-                        className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-white transition-colors"
+                        className="text-link"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         All services
                     </Link>
 
-                    <div className="mt-10 overflow-hidden rounded-[32px] border border-border-subtle bg-background">
+                    <div className="marketing-card mt-10 overflow-hidden rounded-[32px] bg-background">
                         {sample?.previewImage ? (
                             <div className="relative min-h-[520px] overflow-hidden md:h-[68vh]">
                                 <Image
@@ -83,34 +85,31 @@ export default async function ExpertisePage({
                             />
                         )}
 
-                        <div className="border-t border-accent/20 bg-background p-5 md:p-8">
+                        <div className="border-t border-border-subtle bg-background p-5 md:p-8">
                             {(service.badges ?? []).length > 0 && (
                                 <div className="mb-8 flex flex-wrap gap-2">
                                     {(service.badges ?? []).map((badge) => (
-                                        <span
-                                            key={badge}
-                                            className="rounded-full border border-accent/30 px-3 py-1.5 text-[10px] uppercase tracking-widest text-accent"
-                                        >
+                                        <Chip key={badge} active>
                                             {badge}
-                                        </span>
+                                        </Chip>
                                     ))}
                                 </div>
                             )}
-                            <span className="mb-4 block text-xs uppercase tracking-[0.3em] text-accent">
+                            <span className="micro-label mb-4 block text-accent">
                                 Expertise
                             </span>
                             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                                 <div>
-                                    <h1 className="max-w-5xl font-serif text-5xl leading-[1.02] text-white md:text-7xl">
+                                    <h1 className="text-display max-w-5xl text-foreground [--display-size:clamp(3rem,7vw,6rem)]">
                                         {service.title}
                                     </h1>
-                                    <p className="mt-5 max-w-2xl text-lg italic leading-relaxed text-white/70 md:text-2xl">
+                                    <p className="mt-5 max-w-2xl font-serif text-lg italic leading-relaxed text-muted md:text-2xl">
                                         {service.tagline}
                                     </p>
                                 </div>
                                 <Link
                                     href={`/work?service=${filterParam}`}
-                                    className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-foreground px-6 py-3 text-xs uppercase tracking-[0.18em] text-background transition-transform hover:-translate-y-0.5"
+                                    className="chip chip--active w-fit px-6 py-3 transition-transform hover:-translate-y-0.5"
                                 >
                                     See work
                                     <ArrowUpRight className="h-4 w-4" />
@@ -118,12 +117,10 @@ export default async function ExpertisePage({
                             </div>
                         </div>
                     </div>
-                </div>
-            </section>
+            </Section>
 
-            <section className="px-4 md:px-12 lg:px-20 pb-20">
-                <div className="max-w-[1800px] mx-auto">
-                    <div className="grid grid-cols-1 gap-10 border-y border-white/10 py-12 lg:grid-cols-[0.85fr_1.15fr]">
+            <Section spacing="compact" className="pt-0">
+                    <div className="grid grid-cols-1 gap-10 border-y border-border-subtle py-12 lg:grid-cols-[0.85fr_1.15fr]">
                         <p className="max-w-2xl text-lg font-light leading-relaxed text-muted">
                             {service.description}
                         </p>
@@ -132,12 +129,12 @@ export default async function ExpertisePage({
                             {deliverables.map((item) => (
                                 <div
                                     key={item.title}
-                                    className="rounded-3xl border border-border-subtle bg-surface/45 p-6"
+                                    className="marketing-card rounded-3xl p-6"
                                 >
-                                    <span className="mb-4 block text-xs uppercase tracking-widest text-accent">
+                                    <span className="micro-label mb-4 block text-accent">
                                         {item.kicker}
                                     </span>
-                                    <h2 className="font-serif text-2xl text-white">
+                                    <h2 className="font-serif text-2xl text-foreground">
                                         {item.title}
                                     </h2>
                                     <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -152,16 +149,13 @@ export default async function ExpertisePage({
                         <div className="pt-20">
                             <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                                 <div>
-                                    <span className="mb-4 block text-xs uppercase tracking-[0.3em] text-accent">
-                                        Related work
-                                    </span>
-                                    <h2 className="font-serif text-4xl text-white md:text-5xl">
+                                    <SectionHeading eyebrow="Related work" size="md">
                                         Built for {serviceCategoryLabels[service.category]}.
-                                    </h2>
+                                    </SectionHeading>
                                 </div>
                                 <Link
                                     href={`/work?service=${filterParam}`}
-                                    className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-muted transition-colors hover:text-white"
+                                    className="text-link"
                                 >
                                     View all
                                     <ArrowUpRight className="h-4 w-4" />
@@ -179,13 +173,12 @@ export default async function ExpertisePage({
                             </div>
                         </div>
                     )}
-                </div>
-            </section>
+            </Section>
 
-            <section className="px-4 md:px-12 lg:px-20 py-24 border-t border-white/10">
-                <div className="max-w-[1800px] mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+            <Section spacing="cta" className="border-t border-border-subtle">
+                <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
                     <div>
-                        <h2 className="text-3xl md:text-4xl font-serif text-white mb-2">
+                        <h2 className="mb-2 font-serif text-3xl text-foreground md:text-4xl">
                             Ready to order {service.title}?
                         </h2>
                         <p className="text-muted text-base font-light">
@@ -198,7 +191,7 @@ export default async function ExpertisePage({
                         className="flex-shrink-0"
                     />
                 </div>
-            </section>
+            </Section>
 
             <Footer />
         </main>

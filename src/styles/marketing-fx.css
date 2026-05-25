@@ -353,13 +353,13 @@
 
 .fx-footer-wordmark {
   font-family: var(--display-family);
-  font-size: clamp(96px, 22vw, 320px);
-  line-height: 0.85;
+  font-size: clamp(96px, 22vw, 250px);
+  line-height: 0.80;
   letter-spacing: -0.04em;
   color: var(--foreground);
   margin: 0 0 24px;
   white-space: nowrap;
-  overflow: hidden;
+  overflow: visible;
   font-style: italic;
   font-weight: 500;
 }

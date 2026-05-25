@@ -61,7 +61,7 @@ function MediaCard({
                         </div>
                     )}
                     {item.label && (
-                        <p className="absolute bottom-3 left-3 right-3 text-[10px] uppercase tracking-[0.22em] text-foreground/85 truncate pointer-events-none">
+                        <p className="micro-label pointer-events-none absolute right-3 bottom-3 left-3 truncate text-foreground/85">
                             {item.label}
                         </p>
                     )}
@@ -93,7 +93,7 @@ export function InfiniteMediaStrip({
     return (
         <div className={cn("relative py-4 overflow-hidden", className)}>
             {rowLabel && (
-                <span className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-10 text-[10px] uppercase tracking-[0.3em] text-accent bg-background/90 backdrop-blur-sm px-2 py-1 rounded border border-border-subtle pointer-events-none">
+                <span className="micro-label pointer-events-none absolute top-1/2 left-4 z-10 -translate-y-1/2 rounded border border-border-subtle bg-background/90 px-2 py-1 text-accent backdrop-blur-sm md:left-8">
                     {rowLabel}
                 </span>
             )}

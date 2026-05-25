@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { Section } from "@/components/shared/section";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { testimonials } from "@/data/testimonials";
 import { defaultViewport, fadeUp } from "@/lib/animations";
 
@@ -30,13 +31,10 @@ export function Testimonials() {
                 variants={fadeUp}
                 className="mb-12"
             >
-                <span className="text-accent text-xs tracking-[0.3em] uppercase mb-4 block">
-                    What Our Clients Say
-                </span>
-                <h2 className="text-4xl md:text-5xl font-serif text-white">
+                <SectionHeading eyebrow="What Our Clients Say" size="md">
                     Trusted by brands <br />
-                    <span className="italic text-white/50">that demand results.</span>
-                </h2>
+                    <span className="italic text-muted">that demand results.</span>
+                </SectionHeading>
             </motion.div>
 
             <div className="relative max-w-4xl">
@@ -47,7 +45,7 @@ export function Testimonials() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
                         transition={{ duration: 0.4 }}
-                        className="bg-white/[0.03] border border-white/10 rounded-2xl p-8 md:p-12"
+                        className="marketing-card p-8 md:p-12"
                     >
                         {/* Stars */}
                         <div
@@ -59,7 +57,7 @@ export function Testimonials() {
                             ))}
                         </div>
 
-                        <blockquote className="text-xl md:text-2xl font-serif italic text-white/90 leading-relaxed mb-10">
+                        <blockquote className="mb-10 font-serif text-xl italic leading-relaxed text-foreground md:text-2xl">
                             &ldquo;{current.quote}&rdquo;
                         </blockquote>
 
@@ -69,10 +67,10 @@ export function Testimonials() {
                                 alt={`${current.author.name} photo`}
                                 width={48}
                                 height={48}
-                                className="w-12 h-12 rounded-full object-cover border border-white/10"
+                                className="h-12 w-12 rounded-full border border-border-subtle object-cover"
                             />
                             <div>
-                                <p className="text-white font-medium text-sm">
+                                <p className="text-sm font-medium text-foreground">
                                     {current.author.name}
                                 </p>
                                 <p className="text-muted text-xs">{current.author.role}</p>
@@ -86,14 +84,14 @@ export function Testimonials() {
                     <button
                         onClick={prev}
                         aria-label="Previous testimonial"
-                        className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/60 hover:text-white hover:border-white/50 transition-colors"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-border-muted text-muted transition-colors hover:border-border-hover hover:text-foreground"
                     >
                         <ChevronLeft className="w-4 h-4" />
                     </button>
                     <button
                         onClick={next}
                         aria-label="Next testimonial"
-                        className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/60 hover:text-white hover:border-white/50 transition-colors"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-border-muted text-muted transition-colors hover:border-border-hover hover:text-foreground"
                     >
                         <ChevronRight className="w-4 h-4" />
                     </button>
@@ -103,7 +101,7 @@ export function Testimonials() {
                                 key={i}
                                 onClick={() => setActive(i)}
                                 aria-label={`Go to testimonial ${i + 1}`}
-                                className={`w-1.5 h-1.5 rounded-full transition-all duration-200 ${i === active ? "bg-accent scale-125" : "bg-white/20"}`}
+                                className={`h-1.5 w-1.5 rounded-full transition-all duration-200 ${i === active ? "scale-125 bg-accent" : "bg-border-muted"}`}
                             />
                         ))}
                     </div>

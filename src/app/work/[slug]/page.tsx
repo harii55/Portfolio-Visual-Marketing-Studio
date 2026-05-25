@@ -5,7 +5,9 @@ import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { Section } from "@/components/shared/section";
 import { BookCallButton } from "@/components/ui/book-call-button";
+import { Chip } from "@/components/ui/chip";
 import { ImagePlaceholder } from "@/components/ui/image-placeholder";
 import { WorkCard } from "@/components/ui/work-card";
 import { workProjects, serviceCategoryLabels } from "@/data/work";
@@ -48,17 +50,16 @@ export default async function WorkDetailPage({
         <main className="min-h-screen bg-background text-foreground">
             <Navbar />
 
-            <section className="pt-36 pb-16 px-4 md:px-12 lg:px-20">
-                <div className="max-w-[1800px] mx-auto">
+            <Section spacing="pageHero" className="pb-16">
                     <Link
                         href="/work"
-                        className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-white transition-colors"
+                        className="text-link"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         All work
                     </Link>
 
-                    <div className="mt-10 overflow-hidden rounded-[32px] border border-border-subtle bg-background">
+                    <div className="marketing-card mt-10 overflow-hidden rounded-[32px] bg-background">
                         {project.coverImage ? (
                             <div className="relative min-h-[520px] overflow-hidden md:h-[72vh]">
                                 <Image
@@ -78,54 +79,49 @@ export default async function WorkDetailPage({
                             />
                         )}
 
-                        <div className="border-t border-accent/20 bg-background p-5 md:p-8">
+                        <div className="border-t border-border-subtle bg-background p-5 md:p-8">
                             <div className="mb-8 flex flex-wrap gap-2">
                                 {project.services.map((s) => (
-                                    <span
-                                        key={s}
-                                        className="rounded-full border border-accent/30 px-3 py-1.5 text-[10px] uppercase tracking-widest text-accent"
-                                    >
+                                    <Chip key={s} active>
                                         {serviceCategoryLabels[s]}
-                                    </span>
+                                    </Chip>
                                 ))}
-                                <span className="rounded-full border border-white/10 px-3 py-1.5 text-[10px] uppercase tracking-widest text-white/60">
+                                <Chip subtle>
                                     {project.industry}
-                                </span>
+                                </Chip>
                             </div>
-                            <span className="mb-4 block text-xs uppercase tracking-[0.3em] text-accent">
+                            <span className="micro-label mb-4 block text-accent">
                                 {project.client}
                             </span>
                             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                                 <div>
-                                    <h1 className="max-w-4xl font-serif text-5xl leading-[1.02] text-white md:text-7xl">
+                                    <h1 className="text-display max-w-4xl text-foreground [--display-size:clamp(3rem,7vw,6rem)]">
                                         {project.title}
                                     </h1>
-                                    <p className="mt-5 max-w-xl text-base leading-relaxed text-white/65">
+                                    <p className="mt-5 max-w-xl text-body text-muted">
                                         {project.excerpt}
                                     </p>
                                 </div>
-                                <div className="rounded-2xl border border-white/10 bg-surface/55 p-5">
-                                    <p className="text-[10px] uppercase tracking-[0.22em] text-muted">
+                                <div className="marketing-card marketing-card--raised rounded-2xl p-5">
+                                    <p className="micro-label">
                                         Result
                                     </p>
-                                    <p className="mt-2 max-w-sm font-serif text-2xl italic leading-tight text-white md:text-3xl">
+                                    <p className="mt-2 max-w-sm font-serif text-2xl italic leading-tight text-foreground md:text-3xl">
                                         {project.result}
                                     </p>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </section>
+            </Section>
 
-            <section className="px-4 md:px-12 lg:px-20 pb-20">
-                <div className="max-w-[1800px] mx-auto">
-                    <div className="grid grid-cols-1 gap-10 border-y border-white/10 py-12 lg:grid-cols-[1fr_0.9fr] lg:items-center">
+            <Section spacing="compact" className="pt-0">
+                    <div className="grid grid-cols-1 gap-10 border-y border-border-subtle py-12 lg:grid-cols-[1fr_0.9fr] lg:items-center">
                         <div>
-                            <span className="mb-4 block text-xs uppercase tracking-[0.3em] text-accent">
+                            <span className="micro-label mb-4 block text-accent">
                                 Results
                             </span>
-                            <h2 className="max-w-4xl font-serif text-4xl italic leading-tight text-white md:text-6xl">
+                            <h2 className="text-display max-w-4xl text-foreground [--display-size:clamp(2.25rem,5vw,4.5rem)]">
                                 {project.result}
                             </h2>
                             <p className="mt-5 max-w-xl text-muted">{project.platform}</p>
@@ -135,12 +131,12 @@ export default async function WorkDetailPage({
                             {project.metrics.map((metric) => (
                                 <div
                                     key={metric.label}
-                                    className="rounded-3xl border border-border-subtle bg-surface/55 p-6"
+                                    className="marketing-card marketing-card--raised rounded-3xl p-6"
                                 >
                                     <p className="font-serif text-4xl italic leading-none text-foreground md:text-5xl">
                                         {metric.value}
                                     </p>
-                                    <p className="mt-3 text-[10px] uppercase tracking-[0.18em] text-muted">
+                                    <p className="micro-label mt-3">
                                         {metric.label}
                                     </p>
                                 </div>
@@ -156,12 +152,12 @@ export default async function WorkDetailPage({
                         ].map(({ label, value }) => (
                             <div
                                 key={label}
-                                className="rounded-3xl border border-border-subtle bg-surface/40 p-6"
+                                className="marketing-card rounded-3xl p-6"
                             >
-                                <span className="text-xs uppercase tracking-widest text-accent block mb-4">
+                                <span className="micro-label mb-4 block text-accent">
                                     {label}
                                 </span>
-                                <p className="text-muted text-base font-light leading-relaxed">
+                                <p className="text-body text-muted">
                                     {value}
                                 </p>
                             </div>
@@ -169,7 +165,7 @@ export default async function WorkDetailPage({
                     </div>
 
                     <div className="mb-10">
-                        <h2 className="text-3xl md:text-4xl font-serif text-white mb-2">
+                        <h2 className="mb-2 font-serif text-3xl text-foreground md:text-4xl">
                             Campaign visuals.
                         </h2>
                         <p className="text-muted font-light">
@@ -199,26 +195,23 @@ export default async function WorkDetailPage({
                             </div>
                         ))}
                     </div>
-                </div>
-            </section>
+            </Section>
 
             {related.length > 0 && (
-                <section className="px-4 md:px-12 lg:px-20 py-20 border-t border-white/10">
-                    <div className="max-w-[1800px] mx-auto">
-                        <h2 className="text-2xl font-serif text-white mb-10">More work</h2>
+                <Section spacing="compact" className="border-t border-border-subtle">
+                        <h2 className="mb-14 font-serif text-2xl text-foreground md:mb-16">More work</h2>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                             {related.map((p) => (
                                 <WorkCard key={p.id} project={p} variant="case-study-preview" />
                             ))}
                         </div>
-                    </div>
-                </section>
+                </Section>
             )}
 
-            <section className="px-4 md:px-12 lg:px-20 py-24 border-t border-white/10">
-                <div className="max-w-[1800px] mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+            <Section spacing="cta" className="border-t border-border-subtle">
+                <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
                     <div>
-                        <h2 className="text-3xl md:text-4xl font-serif text-white mb-2">
+                        <h2 className="mb-2 font-serif text-3xl text-foreground md:text-4xl">
                             Want results like {project.title}?
                         </h2>
                         <p className="text-muted text-base font-light">
@@ -231,7 +224,7 @@ export default async function WorkDetailPage({
                         className="flex-shrink-0"
                     />
                 </div>
-            </section>
+            </Section>
 
             <Footer />
         </main>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/shared/section";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { WorkCard } from "@/components/ui/work-card";
 import { workProjects } from "@/data/work";
 import { defaultViewport, fadeUp, staggerContainer } from "@/lib/animations";
@@ -23,30 +24,20 @@ export function WorkPreview() {
                 variants={staggerContainer(0.1)}
                 className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14"
             >
-                <div>
-                    <motion.span
-                        variants={fadeUp}
-                        className="text-accent text-xs tracking-[0.3em] uppercase mb-4 block"
+                <motion.div variants={fadeUp}>
+                    <SectionHeading
+                        eyebrow="Portfolio"
+                        size="lg"
+                        body="Image-led case studies with the performance numbers up front."
+                        bodyClassName="max-w-md"
                     >
-                        Portfolio
-                    </motion.span>
-                    <motion.h2
-                        variants={fadeUp}
-                        className="text-4xl md:text-6xl font-serif text-white leading-tight"
-                    >
-                        Check out <span className="italic text-white/50">my work.</span>
-                    </motion.h2>
-                    <motion.p
-                        variants={fadeUp}
-                        className="text-muted font-light mt-4 max-w-md"
-                    >
-                        Image-led case studies with the performance numbers up front.
-                    </motion.p>
-                </div>
+                        Check out <span className="italic text-muted">my work.</span>
+                    </SectionHeading>
+                </motion.div>
                 <motion.div variants={fadeUp}>
                     <Link
                         href="/work"
-                        className="inline-flex items-center gap-2 text-sm uppercase tracking-widest text-white/60 hover:text-white transition-colors group"
+                        className="text-link group"
                     >
                         View all work
                         <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
