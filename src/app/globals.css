@@ -1,43 +1,77 @@
 @import "tailwindcss";
+@import "../styles/marketing-fx.css";
 
+/* Midnight Press + Magazine voice (Itereel design system) */
 :root {
-  /* Base Colors - Editorial/Cinematic */
-  --background: #0a0a0a;
-  /* Deep black/grey */
-  --foreground: #f5f5f5;
-  /* Off-white */
+  --background: #0b0b0e;
+  --foreground: #f2f2f4;
+  --text-muted: #8e8e96;
+  --text-accent: #f2f2f4;
+  --surface: #16161a;
+  --surface-muted: #050507;
+  --border-subtle: rgba(242, 242, 244, 0.08);
+  --border-hover: rgba(242, 242, 244, 0.22);
+  --accent: #ff4d3d;
+  --accent-soft: rgba(255, 77, 61, 0.16);
+  --scrollbar-thumb: rgba(242, 242, 244, 0.18);
+  --scrollbar-thumb-hover: rgba(242, 242, 244, 0.32);
+  --signal-green: #22c55e;
+  --signal-green-soft: #4ade80;
+  --star-fill: var(--accent);
 
-  /* Text Colors */
-  --text-muted: #a3a3a3;
-  --text-accent: #d4c4a8;
-  /* Champagne/Beige for that premium feel */
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --display-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --display-weight: 500;
 
-  /* Accents */
-  --accent-primary: #d4c4a8;
+  --display-size: clamp(2rem, 4.5vw, 3.25rem);
+  --display-line: 1.15;
+  --body-size: 1rem;
+  --body-line: 1.6;
+  --caption-size: 0.875rem;
+  --caption-line: 1.5;
+  --caption-tracking: 0.2em;
 
-  /* Borders */
-  --border-subtle: rgba(255, 255, 255, 0.1);
+  --radius-2xl: 1.5rem;
+  --section-py: 8rem;
+  --section-px-lg: 5rem;
+  --section-px-md: 3rem;
+  --section-px-mobile: 1rem;
+  --content-max: 1800px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 200ms;
+  --dur-base: 300ms;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--text-muted);
-  --color-accent: var(--text-accent);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
   --color-border-subtle: var(--border-subtle);
 
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-serif: var(--font-playfair), serif;
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
 
-  /* Custom Utilities */
-  --animate-fade-in: fadeIn 1s ease-out forwards;
+html,
+body {
+  margin: 0;
+  padding: 0;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--body-line);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 h1,
@@ -47,11 +81,57 @@ h4,
 h5,
 h6 {
   font-family: var(--font-serif);
-  font-weight: 400;
-  /* Lighter weights for elegance */
+  font-weight: var(--display-weight);
+  line-height: var(--display-line);
+  margin: 0;
+  color: var(--foreground);
 }
 
-/* Custom Scrollbar */
+h1.text-display,
+h2.text-display,
+h3.text-display,
+.text-display {
+  font-family: var(--display-family);
+  font-size: var(--display-size);
+  line-height: var(--display-line);
+  font-weight: var(--display-weight);
+  font-style: italic;
+  letter-spacing: -0.018em;
+}
+
+.text-display strong,
+.text-display b {
+  font-style: normal;
+}
+
+.text-body {
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--body-line);
+  color: var(--foreground);
+}
+
+.text-caption {
+  font-family: var(--font-sans);
+  font-size: var(--caption-size);
+  line-height: var(--caption-line);
+  color: var(--foreground);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--caption-size);
+  line-height: var(--caption-line);
+  text-transform: uppercase;
+  letter-spacing: var(--caption-tracking);
+  color: var(--text-muted);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -61,10 +141,122 @@ h6 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: var(--scrollbar-thumb);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: var(--scrollbar-thumb-hover);
+}
+
+@keyframes scroll-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes scroll-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.marquee-left {
+  animation: scroll-left linear infinite;
+}
+
+.marquee-right {
+  animation: scroll-right linear infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.bounce {
+  animation: bounce 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-left,
+  .marquee-right,
+  .bounce {
+    animation: none;
+  }
+}
+
+@keyframes catalog-scroll-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes catalog-scroll-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.catalog-scroll-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.catalog-scroll-left {
+  animation: catalog-scroll-left linear infinite;
+}
+
+.catalog-scroll-right {
+  animation: catalog-scroll-right linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-scroll-left,
+  .catalog-scroll-right {
+    animation: none;
+  }
 }

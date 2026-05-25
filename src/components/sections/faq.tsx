@@ -12,7 +12,7 @@ import { defaultViewport, fadeUp, staggerContainer } from "@/lib/animations";
  */
 export function FAQ() {
     return (
-        <Section>
+        <Section id="faq">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
                 {/* Sticky heading */}
                 <motion.div

@@ -1,30 +1,27 @@
 /**
  * Single source of truth for site-wide metadata, contact details, and
- * third-party integration URLs. Components must read from here instead of
- * hardcoding strings — this keeps copy edits to a single file.
+ * third-party integration URLs.
  */
 
 import type { SocialLink } from "@/types";
 
 export const siteConfig = {
-    name: "Visual Performance",
-    shortName: "Visual Marketer",
+    name: "Itereel",
+    shortName: "Itereel",
     tagline: "Creative + Ads. Under one roof.",
     description:
-        "We bridge the gap between artistic storytelling and performance marketing. Creative production + ad management under one roof.",
-    url: "https://visualperformance.co",
-    contactEmail: "hello@visualperformance.co",
+        "AI UGC, product video, and static creatives — engineered for performance on Meta and TikTok. 12–24 hour delivery, even on weekends.",
+    url: "https://itereel.com",
+    contactEmail: "hello@itereel.com",
 
-    /**
-     * Calendly scheduling link. Replace with your real link.
-     * Used by the Contact section CTA and by any "Book a call" buttons.
-     */
-    calendlyUrl: "https://calendly.com/your-handle/discovery-call",
+    bookingCalLink: "hariny-patel/30min",
+    bookingUrl: "https://cal.com/hariny-patel/30min",
 
     social: [
         { label: "Instagram", href: "https://instagram.com/" },
         { label: "LinkedIn", href: "https://linkedin.com/" },
         { label: "Twitter", href: "https://twitter.com/" },
+        { label: "YouTube", href: "https://youtube.com/" },
     ] satisfies SocialLink[],
 } as const;
 

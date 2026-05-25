@@ -4,65 +4,66 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/shared/section";
-import { CaseStudyCard } from "@/components/ui/case-study-card";
-import { caseStudies } from "@/data/case-studies";
+import { WorkCard } from "@/components/ui/work-card";
+import { workProjects } from "@/data/work";
 import { defaultViewport, fadeUp, staggerContainer } from "@/lib/animations";
 
 /**
- * Homepage preview of the 4 case studies — mirrors frosted.co's
- * "See the Impact for Yourself" grid. Links to /case-studies for the full list.
+ * Captured-style "Check out my work" portfolio preview grid.
  */
-export function CaseStudiesPreview() {
-    const preview = caseStudies.slice(0, 4);
+export function WorkPreview() {
+    const preview = workProjects.slice(0, 4);
 
     return (
         <Section>
-            {/* Header */}
             <motion.div
                 initial="hidden"
                 whileInView="visible"
                 viewport={defaultViewport}
                 variants={staggerContainer(0.1)}
-                className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16"
+                className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14"
             >
                 <div>
                     <motion.span
                         variants={fadeUp}
                         className="text-accent text-xs tracking-[0.3em] uppercase mb-4 block"
                     >
-                        Case Studies
+                        Portfolio
                     </motion.span>
                     <motion.h2
                         variants={fadeUp}
                         className="text-4xl md:text-6xl font-serif text-white leading-tight"
                     >
-                        See the impact<br />
-                        <span className="italic text-white/50">for yourself.</span>
+                        Check out <span className="italic text-white/50">my work.</span>
                     </motion.h2>
+                    <motion.p
+                        variants={fadeUp}
+                        className="text-muted font-light mt-4 max-w-md"
+                    >
+                        Image-led case studies with the performance numbers up front.
+                    </motion.p>
                 </div>
-
                 <motion.div variants={fadeUp}>
                     <Link
-                        href="/case-studies"
-                        className="group inline-flex items-center gap-2 text-sm text-white/60 hover:text-white border-b border-white/20 hover:border-white pb-1 transition-all duration-200"
+                        href="/work"
+                        className="inline-flex items-center gap-2 text-sm uppercase tracking-widest text-white/60 hover:text-white transition-colors group"
                     >
-                        See all case studies
+                        View all work
                         <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </Link>
                 </motion.div>
             </motion.div>
 
-            {/* Grid */}
             <motion.div
                 initial="hidden"
                 whileInView="visible"
                 viewport={defaultViewport}
                 variants={staggerContainer(0.1)}
-                className="grid grid-cols-1 md:grid-cols-2 gap-6"
+                className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8"
             >
-                {preview.map((cs) => (
-                    <motion.div key={cs.id} variants={fadeUp}>
-                        <CaseStudyCard caseStudy={cs} />
+                {preview.map((project) => (
+                    <motion.div key={project.id} variants={fadeUp}>
+                        <WorkCard project={project} variant="case-study-preview" />
                     </motion.div>
                 ))}
             </motion.div>

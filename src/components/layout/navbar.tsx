@@ -87,13 +87,12 @@ export function Navbar() {
                 <div className="flex-shrink-0">
                     <BookCallButton
                         variant="primary"
-                        label="Book a Call"
+                        label="Order Now"
                         className="hidden md:inline-flex"
                     />
-                    {/* Mobile: compact version */}
                     <BookCallButton
                         variant="secondary"
-                        label="Book a Call"
+                        label="Order Now"
                         className="md:hidden text-xs px-4 py-2"
                     />
                 </div>

@@ -1,77 +1,54 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Section } from "@/components/shared/section";
-import { defaultViewport, fadeUp, staggerContainer } from "@/lib/animations";
+import { Reveal } from "@/components/ui/reveal";
+import { homeCopy } from "@/data/copy";
 
 const TICKER_ITEMS = [
     "AI Creative Campaigns",
-    "Performance Ads",
-    "Social Media Management",
-    "End-to-End Production",
-    "Data-Driven Creative",
+    "High Performance AI Video Creatives",
+    "Static Ad Creatives",
+    "High End Product Photoshoot",
+    "Social Media Post and Carousel",
+    "30 Languages",
+    "12–24 Hour Delivery",
 ];
 
-/**
- * "Our Mission" section — mirrors frosted.co's scrolling-ticker + statement layout.
- * Communicates what we do and who we do it for in one clear paragraph.
- */
+/** Mission block with CSS ticker (no Framer infinite loop). */
 export function Mission() {
+    const copy = homeCopy.mission;
+    const doubled = [...TICKER_ITEMS, ...TICKER_ITEMS];
+
     return (
         <Section id="about" className="py-24 md:py-32 overflow-hidden">
-            {/* Scrolling ticker */}
-            <div className="relative mb-20 overflow-hidden">
-                <motion.div
-                    animate={{ x: ["0%", "-50%"] }}
-                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                    className="flex gap-8 whitespace-nowrap"
+            <div className="relative mb-20 overflow-hidden marquee-mask">
+                <div
+                    className="marquee-track marquee-left gap-8 text-xs md:text-sm uppercase tracking-[0.3em] text-muted font-light"
+                    style={{ animationDuration: "20s" }}
                 >
-                    {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, i) => (
+                    {doubled.map((item, i) => (
                         <span
                             key={i}
-                            className="text-xs md:text-sm uppercase tracking-[0.3em] text-white/20 font-light flex items-center gap-8"
+                            className="inline-flex items-center gap-8 whitespace-nowrap"
                         >
                             {item}
                             <span className="inline-block w-1.5 h-1.5 rounded-full bg-accent opacity-50" />
                         </span>
                     ))}
-                </motion.div>
+                </div>
             </div>
 
-            {/* Mission statement */}
-            <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={defaultViewport}
-                variants={staggerContainer(0.15)}
-                className="max-w-5xl"
-            >
-                <motion.span
-                    variants={fadeUp}
-                    className="text-accent text-xs tracking-[0.3em] uppercase mb-8 block"
-                >
-                    Our Mission
-                </motion.span>
+            <div className="max-w-5xl">
+                <Reveal as="span" className="eyebrow text-accent mb-8 block">
+                    {copy.eyebrow}
+                </Reveal>
 
-                <motion.h2
-                    variants={fadeUp}
-                    className="text-3xl md:text-5xl lg:text-6xl font-serif font-light leading-[1.15] text-white mb-10"
-                >
-                    We champion bold brands to{" "}
-                    <span className="italic text-accent">spark movements</span> and
-                    drive real change in their audience.
-                </motion.h2>
+                <Reveal as="h2" delay={1} className="text-display mb-10" style={{ fontSize: "clamp(1.75rem, 4vw, 3.5rem)" }}>
+                    {copy.headline}
+                </Reveal>
 
-                <motion.p
-                    variants={fadeUp}
-                    className="text-lg md:text-xl text-muted font-light leading-relaxed max-w-3xl"
-                >
-                    We help D2C brands turn ad spend into compound growth — by pairing
-                    scroll-stopping creative with end-to-end campaign management. One
-                    team handles concept, production, and media buying. Ads bring
-                    customers in. Great creative keeps them coming back.
-                </motion.p>
-            </motion.div>
+                <Reveal as="p" delay={2} className="text-body text-muted max-w-3xl">
+                    {copy.body}
+                </Reveal>
+            </div>
         </Section>
     );
 }
