@@ -65,9 +65,9 @@ export default async function ExpertisePage({
                         All services
                     </Link>
 
-                    <div className="marketing-card mt-10 overflow-hidden rounded-[32px] bg-background">
+                    <div className="marketing-card mt-8 overflow-hidden rounded-[28px] bg-background sm:mt-10 sm:rounded-[32px]">
                         {sample?.previewImage ? (
-                            <div className="relative min-h-[520px] overflow-hidden md:h-[68vh]">
+                            <div className="relative min-h-[320px] overflow-hidden sm:min-h-[420px] md:h-[68vh]">
                                 <Image
                                     src={sample.previewImage}
                                     alt={`${service.title} sample`}
@@ -80,7 +80,7 @@ export default async function ExpertisePage({
                         ) : (
                             <ImagePlaceholder
                                 label={`Cover — ${service.title}`}
-                                aspectClass="min-h-[520px] md:h-[68vh]"
+                                aspectClass="min-h-[320px] sm:min-h-[420px] md:h-[68vh]"
                                 className="w-full rounded-none"
                             />
                         )}
@@ -100,10 +100,10 @@ export default async function ExpertisePage({
                             </span>
                             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                                 <div>
-                                    <h1 className="text-display max-w-5xl text-foreground [--display-size:clamp(3rem,7vw,6rem)]">
+                                    <h1 className="text-display max-w-5xl text-foreground [--display-size:clamp(2.5rem,10vw,6rem)]">
                                         {service.title}
                                     </h1>
-                                    <p className="mt-5 max-w-2xl font-serif text-lg italic leading-relaxed text-muted md:text-2xl">
+                                    <p className="mt-5 max-w-2xl font-serif text-lg italic leading-relaxed text-muted sm:text-xl md:text-2xl">
                                         {service.tagline}
                                     </p>
                                 </div>
@@ -125,7 +125,7 @@ export default async function ExpertisePage({
                             {service.description}
                         </p>
 
-                        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                             {deliverables.map((item) => (
                                 <div
                                     key={item.title}
@@ -162,7 +162,7 @@ export default async function ExpertisePage({
                                 </Link>
                             </div>
 
-                            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+                            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                                 {relatedWork.map((project) => (
                                     <WorkCard
                                         key={project.id}

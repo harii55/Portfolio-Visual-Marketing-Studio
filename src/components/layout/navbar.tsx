@@ -3,9 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { mainNav } from "@/config/navigation";
+import { expertiseNav, mainNav } from "@/config/navigation";
 import { useScrolledPast } from "@/hooks/use-scroll-position";
 import { BookCallButton } from "@/components/ui/book-call-button";
 import { ExpertiseMegaMenu } from "@/components/layout/expertise-mega-menu";
@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 export function Navbar() {
     const scrolled = useScrolledPast(50);
     const [expertiseOpen, setExpertiseOpen] = useState(false);
+    const [mobileOpen, setMobileOpen] = useState(false);
 
     return (
         <motion.nav
@@ -34,7 +35,7 @@ export function Navbar() {
                     : "bg-transparent py-6",
             )}
         >
-            <div className="max-w-[1800px] mx-auto px-4 md:px-12 lg:px-20 flex items-center justify-between gap-8">
+            <div className="max-w-[1800px] mx-auto px-4 md:px-12 lg:px-20 flex items-center justify-between gap-4 md:gap-8">
                 {/* Logo */}
                 <Link
                     href="/"
@@ -83,20 +84,68 @@ export function Navbar() {
                     </li>
                 </ul>
 
-                {/* Right CTA — always visible */}
-                <div className="flex-shrink-0">
+                {/* Right CTA */}
+                <div className="flex flex-shrink-0 items-center gap-2">
+                    <button
+                        type="button"
+                        onClick={() => setMobileOpen((v) => !v)}
+                        aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+                        aria-expanded={mobileOpen}
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle text-foreground transition-colors hover:border-border-hover hover:bg-surface-glass md:hidden"
+                    >
+                        {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+                    </button>
                     <BookCallButton
                         variant="primary"
                         label="Order Now"
                         className="hidden md:inline-flex"
                     />
-                    <BookCallButton
-                        variant="secondary"
-                        label="Order Now"
-                        className="md:hidden text-xs px-4 py-2"
-                    />
                 </div>
             </div>
+
+            {mobileOpen && (
+                <div className="mx-4 mt-3 rounded-2xl border border-border-subtle bg-background p-4 shadow-2xl shadow-black/60 md:hidden">
+                    <div className="grid gap-2">
+                        {mainNav.map((item) => (
+                            <Link
+                                key={item.href}
+                                href={item.href}
+                                onClick={() => setMobileOpen(false)}
+                                className="rounded-xl px-4 py-3 text-sm uppercase tracking-[0.18em] text-foreground transition-colors hover:bg-surface"
+                            >
+                                {item.label}
+                            </Link>
+                        ))}
+                    </div>
+
+                    <BookCallButton
+                        variant="primary"
+                        label="Order Now"
+                        className="mt-4 w-full px-5 py-3 text-xs"
+                    />
+
+                    <div className="mt-4 border-t border-border-subtle pt-4">
+                        <p className="micro-label mb-2 px-4 text-accent">Services</p>
+                        <div className="grid max-h-[45svh] gap-1 overflow-y-auto pr-1">
+                            {expertiseNav.map((item) => (
+                                <Link
+                                    key={item.slug}
+                                    href={item.href}
+                                    onClick={() => setMobileOpen(false)}
+                                    className="rounded-xl px-4 py-3 transition-colors hover:bg-surface"
+                                >
+                                    <span className="block text-sm font-medium text-foreground">
+                                        {item.label}
+                                    </span>
+                                    <span className="mt-1 block text-xs leading-relaxed text-muted">
+                                        {item.tagline}
+                                    </span>
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            )}
         </motion.nav>
     );
 }

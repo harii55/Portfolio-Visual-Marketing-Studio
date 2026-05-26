@@ -353,11 +353,12 @@
 
 .fx-footer-wordmark {
   font-family: var(--display-family);
-  font-size: clamp(96px, 22vw, 250px);
-  line-height: 0.80;
+  font-size: clamp(64px, 18vw, 250px);
+  line-height: 0.9;
   letter-spacing: -0.04em;
   color: var(--foreground);
-  margin: 0 0 24px;
+  margin: 0 0 clamp(20px, 5vw, 36px);
+  max-width: 100%;
   white-space: nowrap;
   overflow: visible;
   font-style: italic;
@@ -366,6 +367,29 @@
 
 .fx-footer-wordmark__dot {
   color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .fx-bookpill {
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    padding: 11px 16px 11px 14px;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+}
+
+@media (max-height: 460px) and (orientation: landscape) {
+  .fx-bookpill {
+    right: 14px;
+    bottom: 14px;
+    padding: 10px 14px;
+  }
+
+  .fx-footer-wordmark {
+    font-size: clamp(56px, 14vw, 150px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

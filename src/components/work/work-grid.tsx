@@ -39,7 +39,7 @@ export function WorkGrid({ initialService }: { initialService?: string }) {
 
     return (
         <div>
-            <div className="mb-12 flex flex-wrap gap-2 border-b border-border-subtle pb-8">
+            <div className="mb-12 flex flex-nowrap gap-2 overflow-x-auto border-b border-border-subtle pb-8 pr-2 sm:flex-wrap sm:overflow-visible sm:pr-0">
                 <FilterChip
                     label="All"
                     active={active === "all"}
@@ -53,7 +53,6 @@ export function WorkGrid({ initialService }: { initialService?: string }) {
                         onClick={() => setActive(key)}
                     />
                 ))}
-                <span className="w-full h-2 md:hidden" />
                 {industries.map((ind) => (
                     <FilterChip
                         key={ind}
@@ -68,7 +67,7 @@ export function WorkGrid({ initialService }: { initialService?: string }) {
             {filtered.length === 0 ? (
                 <p className="py-20 text-center text-muted">No projects match this filter.</p>
             ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
                     {filtered.map((project) => (
                         <WorkCard
                             key={project.id}
@@ -98,7 +97,7 @@ function FilterChip({
             type="button"
             onClick={onClick}
             className={cn(
-                "chip cursor-pointer px-4 py-2",
+                "chip flex-shrink-0 cursor-pointer px-4 py-2",
                 active
                     ? "chip--active"
                     : subtle
