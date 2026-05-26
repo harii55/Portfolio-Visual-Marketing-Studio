@@ -12,9 +12,9 @@ export function Footer() {
     return (
         <footer
             id="contact"
-            className="mt-24 flex min-h-screen w-full flex-col border-t border-border-subtle px-4 py-12 md:px-12 lg:px-20"
+            className="mt-16 flex w-full flex-col border-t border-border-subtle px-4 py-10 sm:mt-20 sm:py-12 md:px-12 lg:mt-24 lg:min-h-screen lg:px-20"
         >
-            <div className="mx-auto flex min-h-[calc(100vh-6rem)] w-full max-w-[1800px] flex-col">
+            <div className="mx-auto flex w-full max-w-[1800px] flex-col lg:min-h-[calc(100vh-6rem)]">
                 <div className="shrink-0">
                     <SectionMark number="∞" label="Index" />
 
@@ -29,7 +29,7 @@ export function Footer() {
                         <SectionHeading
                             eyebrow={cta.eyebrow}
                             size="md"
-                            headingClassName="max-w-none [--display-size:clamp(2.4rem,4vw,4.8rem)]"
+                            headingClassName="max-w-none [--display-size:clamp(2.15rem,8vw,4.8rem)]"
                         >
                             {cta.headline}
                         </SectionHeading>

@@ -12,26 +12,26 @@ export function Hero() {
     return (
         <section
             id="home"
-            className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden pt-[120px] pb-24 md:pb-28"
+            className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden pt-28 pb-32 sm:pt-[120px] md:pb-28"
         >
             <div
                 aria-hidden
-                className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] pointer-events-none z-0"
+                className="absolute left-1/2 top-[32%] z-0 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 pointer-events-none sm:h-[760px] sm:w-[760px] lg:h-[900px] lg:w-[900px]"
                 style={{
                     background:
                         "radial-gradient(circle, color-mix(in srgb, var(--accent) 10%, transparent) 0%, transparent 60%)",
                 }}
             />
 
-            <div className="relative z-10 flex flex-1 flex-col justify-center max-w-[920px] text-center px-6">
-                <Reveal as="p" className="eyebrow mb-7 block">
+            <div className="relative z-10 flex flex-1 flex-col justify-center max-w-[920px] text-center px-4 sm:px-6">
+                <Reveal as="p" className="eyebrow mb-5 block sm:mb-7">
                     <span className="fx-avail">{copy.availability}</span>
                 </Reveal>
 
                 <h1
-                    className="text-display mb-7"
+                    className="text-display mb-5 sm:mb-7"
                     style={{
-                        fontSize: "clamp(2.5rem, 7vw, 5.5rem)",
+                        fontSize: "clamp(2.35rem, 11vw, 5.5rem)",
                         lineHeight: 1.02,
                         letterSpacing: "-0.012em",
                     }}
@@ -42,14 +42,14 @@ export function Hero() {
                 <Reveal
                     as="p"
                     delay={4}
-                    className="text-body text-muted max-w-[580px] mx-auto mt-3 mb-9 text-[17px]"
+                    className="text-body text-muted mx-auto mt-2 mb-7 max-w-[580px] text-[15px] sm:mt-3 sm:mb-9 sm:text-[17px]"
                 >
                     {copy.subcopy}
                 </Reveal>
 
                 <Reveal
                     delay={5}
-                    className="flex flex-wrap items-center justify-center gap-4"
+                    className="flex flex-wrap items-center justify-center gap-3 sm:gap-4"
                 >
                     <BookCallButton
                         label={copy.ctaPrimary}
@@ -68,7 +68,7 @@ export function Hero() {
 
             </div>
 
-            <div className="absolute bottom-4 md:bottom-6 left-0 right-0 z-10">
+            <div className="absolute bottom-4 left-0 right-0 z-10 md:bottom-6">
                 <HeroTicker />
             </div>
         </section>

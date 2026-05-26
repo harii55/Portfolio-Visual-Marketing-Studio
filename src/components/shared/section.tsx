@@ -9,10 +9,10 @@ type SectionProps = React.HTMLAttributes<HTMLElement> & {
 };
 
 const spacingClasses = {
-    default: "py-28 px-4 md:py-32 md:px-12 lg:px-20",
-    compact: "py-20 px-4 md:py-24 md:px-12 lg:px-20",
-    pageHero: "pt-36 pb-12 px-4 md:pt-40 md:pb-16 md:px-12 lg:px-20",
-    cta: "py-20 px-4 md:py-24 md:px-12 lg:px-20",
+    default: "py-20 px-4 sm:py-24 md:py-32 md:px-12 lg:px-20",
+    compact: "py-16 px-4 sm:py-20 md:py-24 md:px-12 lg:px-20",
+    pageHero: "pt-28 pb-10 px-4 sm:pt-32 md:pt-40 md:pb-16 md:px-12 lg:px-20",
+    cta: "py-16 px-4 sm:py-20 md:py-24 md:px-12 lg:px-20",
 };
 
 const widthClasses = {

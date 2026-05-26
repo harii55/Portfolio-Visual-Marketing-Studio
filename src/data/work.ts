@@ -25,7 +25,7 @@ export const workProjects: WorkProject[] = [
         ],
         coverImage: cover("1522335789203-aabd1fc54bc9"),
         gallery: [
-            cover("1585386959984-a41552231658"),
+            cover("1512496015851-a90fb38ba796"),
             cover("1596462502278-27bfd4033486"),
             cover("1572635196237-14b3f281503f"),
             cover("1556228578-8c89e6adf883"),

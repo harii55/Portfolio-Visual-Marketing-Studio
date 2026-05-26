@@ -39,7 +39,7 @@ export function MajorServices() {
                         </SectionHeading>
                     </Reveal>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
                         {services.map((service, index) => (
                             <ServiceVisualGridCard
                                 key={service.slug}
@@ -66,7 +66,7 @@ function ServiceVisualGridCard({
             as="article"
             delay={index}
             className={cn(
-                "group h-full min-h-[430px] overflow-hidden rounded-[28px]",
+                "group h-full min-h-[360px] overflow-hidden rounded-[28px] sm:min-h-[400px] lg:min-h-[430px]",
                 "border border-foreground/[0.1] bg-surface/85 shadow-[0_18px_70px_rgba(0,0,0,0.28)] transition-all duration-300",
                 "hover:-translate-y-1.5 hover:border-foreground/20 hover:bg-surface hover:shadow-[0_24px_90px_rgba(0,0,0,0.32)]",
                 index < 2 ? "lg:col-span-3" : "lg:col-span-2",
@@ -81,7 +81,7 @@ function ServiceVisualGridCard({
                     title={service.title}
                 />
 
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <div className="mb-4 flex items-center justify-between gap-4">
                         <span className="micro-label text-accent">
                             {String(index + 1).padStart(2, "0")}
@@ -92,7 +92,7 @@ function ServiceVisualGridCard({
                         </span>
                     </div>
 
-                    <h3 className="font-serif text-2xl leading-tight text-foreground transition-colors group-hover:text-accent">
+                    <h3 className="font-serif text-xl leading-tight text-foreground transition-colors group-hover:text-accent sm:text-2xl">
                         {service.title}
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -118,7 +118,7 @@ function ServiceCollage({ images, title }: { images: string[]; title: string }) 
     const [primary, secondary, tertiary] = images;
 
     return (
-        <div className="relative h-52 overflow-hidden border-b border-foreground/[0.1] bg-background">
+        <div className="relative h-44 overflow-hidden border-b border-foreground/[0.1] bg-background sm:h-52">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_16%,rgba(255,77,61,0.1),transparent_56%)]" />
             <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-foreground/18 to-transparent" />
             <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.045),transparent_36%,rgba(255,77,61,0.025))]" />

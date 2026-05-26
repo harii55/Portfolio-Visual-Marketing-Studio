@@ -59,9 +59,9 @@ export default async function WorkDetailPage({
                         All work
                     </Link>
 
-                    <div className="marketing-card mt-10 overflow-hidden rounded-[32px] bg-background">
+                    <div className="marketing-card mt-8 overflow-hidden rounded-[28px] bg-background sm:mt-10 sm:rounded-[32px]">
                         {project.coverImage ? (
-                            <div className="relative min-h-[520px] overflow-hidden md:h-[72vh]">
+                            <div className="relative min-h-[320px] overflow-hidden sm:min-h-[420px] md:h-[72vh]">
                                 <Image
                                     src={project.coverImage}
                                     alt={`${project.title} cover`}
@@ -74,7 +74,7 @@ export default async function WorkDetailPage({
                         ) : (
                             <ImagePlaceholder
                                 label={`Cover — ${project.title}`}
-                                aspectClass="min-h-[520px] md:h-[72vh]"
+                                aspectClass="min-h-[320px] sm:min-h-[420px] md:h-[72vh]"
                                 className="w-full rounded-none"
                             />
                         )}
@@ -95,7 +95,7 @@ export default async function WorkDetailPage({
                             </span>
                             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                                 <div>
-                                    <h1 className="text-display max-w-4xl text-foreground [--display-size:clamp(3rem,7vw,6rem)]">
+                                    <h1 className="text-display max-w-4xl text-foreground [--display-size:clamp(2.5rem,10vw,6rem)]">
                                         {project.title}
                                     </h1>
                                     <p className="mt-5 max-w-xl text-body text-muted">
@@ -127,13 +127,13 @@ export default async function WorkDetailPage({
                             <p className="mt-5 max-w-xl text-muted">{project.platform}</p>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             {project.metrics.map((metric) => (
                                 <div
                                     key={metric.label}
                                     className="marketing-card marketing-card--raised rounded-3xl p-6"
                                 >
-                                    <p className="font-serif text-4xl italic leading-none text-foreground md:text-5xl">
+                                    <p className="font-serif text-3xl italic leading-none text-foreground sm:text-4xl md:text-5xl">
                                         {metric.value}
                                     </p>
                                     <p className="micro-label mt-3">
@@ -144,7 +144,7 @@ export default async function WorkDetailPage({
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5 my-20">
+                    <div className="my-16 grid grid-cols-1 gap-5 md:my-20 md:grid-cols-3">
                         {[
                             { label: "Challenge", value: project.challenge },
                             { label: "Why it worked", value: project.approach },
@@ -173,16 +173,16 @@ export default async function WorkDetailPage({
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-20">
+                    <div className="mb-16 grid grid-cols-1 gap-4 md:mb-20 md:grid-cols-4">
                         {gallery.map((img, i) => (
                             <div
                                 key={img}
                                 className={`relative overflow-hidden rounded-3xl border border-border-subtle bg-surface ${
                                     i === 0
-                                        ? "md:col-span-4 aspect-[21/9]"
+                                        ? "aspect-[4/5] sm:aspect-[4/3] md:col-span-4 md:aspect-[21/9]"
                                         : i === 3
-                                          ? "md:col-span-4 aspect-[21/8]"
-                                          : "md:col-span-2 aspect-[4/3]"
+                                          ? "aspect-[4/5] sm:aspect-[4/3] md:col-span-4 md:aspect-[21/8]"
+                                          : "aspect-[4/5] sm:aspect-[4/3] md:col-span-2"
                                 }`}
                             >
                                 <Image
@@ -200,7 +200,7 @@ export default async function WorkDetailPage({
             {related.length > 0 && (
                 <Section spacing="compact" className="border-t border-border-subtle">
                         <h2 className="mb-14 font-serif text-2xl text-foreground md:mb-16">More work</h2>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
                             {related.map((p) => (
                                 <WorkCard key={p.id} project={p} variant="case-study-preview" />
                             ))}
